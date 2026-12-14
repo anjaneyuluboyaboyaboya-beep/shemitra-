@@ -114,6 +114,32 @@ input {
   </div>
 </div>
 
+<div id="profile" class="screen hidden">
+  <div class="card">
+    <h1>Shemitra</h1>
+    <h2>Create Your Profile</h2>
+
+    <div style="font-size:55px;">👤</div>
+    <p>Add Profile Photo</p>
+
+    <p>Display Name</p>
+    <input type="text" placeholder="Enter your name">
+
+    <p>City</p>
+    <input type="text" placeholder="Enter your city">
+
+    <p>About Me</p>
+    <textarea placeholder="Tell us about yourself"
+      style="width:100%;height:90px;"></textarea>
+
+    <p>Interests</p>
+    <input type="text" placeholder="Your interests">
+
+    <button onclick="saveProfile()">Save Profile</button>
+    <p id="profileMessage"></p>
+  </div>
+  
+</div>
 <script>
 function showLogin() {
   document.getElementById("welcome").classList.add("hidden");
