@@ -1,42 +1,165 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shemitra</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-family: Arial, sans-serif;
   background: linear-gradient(135deg,
-    #b9efc0, #9edfff, #fff4b5, #e6c5ff);
-  text-align: center;
+    #b9efc0, #9edfff, #fff4b5,
+    #e6c5ff, #f7d2df);
   color: #56305f;
+  text-align: center;
 }
-.container { padding: 25px; }
-h1 { color: #ff8500; font-size: 48px; }
-p { font-size: 19px; }
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+h1 {
+  color: #ff8500;
+  font-size: 48px;
+}
+
+p {
+  font-size: 19px;
+}
+
 button {
   background: #ff8500;
   color: white;
-  border: 0;
+  border: none;
   border-radius: 25px;
   padding: 15px 35px;
   font-size: 18px;
+  margin: 12px;
+  cursor: pointer;
+}
+
+input {
+  width: 100%;
+  max-width: 320px;
+  padding: 15px;
+  margin: 10px;
+  border: 1px solid #aaa;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.65);
+}
+
+.hidden {
+  display: none;
 }
 </style>
 </head>
+
 <body>
-<div class="container">
+
+<div id="welcome" class="screen">
   <h1>Shemitra</h1>
   <p>Friendship Begins With A Smile</p>
   <p>Welcome to Shemitra Community</p>
-  <button>Get Started</button>
+  <button onclick="showLogin()">Get Started</button>
 </div>
+
+<div id="login" class="screen hidden">
+  <div class="card">
+    <h1>Shemitra</h1>
+    <h2>Welcome Back!</h2>
+    <p>Login with your phone number</p>
+
+    <input
+      type="tel"
+      id="phone"
+      placeholder="Enter 10-digit mobile number"
+      maxlength="10"
+    >
+
+    <p>Date of Birth</p>
+    <input type="date" id="dob">
+
+    <p>
+      <label>
+        <input type="checkbox" id="ageCheck"
+        style="width:auto">
+        I confirm that I am 18 or older.
+      </label>
+    </p>
+
+    <button onclick="continueLogin()">Continue</button>
+    <button onclick="goBack()">Back</button>
+    <p id="message"></p>
+  </div>
+</div>
+
+<script>
+function showLogin() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+}
+
+function goBack() {
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+}
+
+function continueLogin() {
+  const phone = document.getElementById("phone").value;
+  const dob = document.getElementById("dob").value;
+  const ageCheck = document.getElementById("ageCheck").checked;
+  const message = document.getElementById("message");
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    message.textContent = "Enter a valid mobile number.";
+    return;
+  }
+
+  if (!dob || !ageCheck) {
+    message.textContent = "18+ confirmation is required.";
+    return;
+  }
+
+  const birth = new Date(dob);
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+
+  const birthdayPassed =
+    today.getMonth() > birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() &&
+    today.getDate() >= birth.getDate());
+
+  if (!birthdayPassed) age--;
+
+  if (age < 18) {
+    message.textContent = "This app is for adults aged 18+ only.";
+    return;
+  }
+
+  message.textContent = "Login screen ready. OTP setup is next.";
+}
+</script>
+
 </body>
 </html>
