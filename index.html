@@ -253,6 +253,7 @@ function saveProfile() {
 window.firestoreDoc = doc;
 window.firestoreSetDoc = setDoc;
 const auth = getAuth(app);
+ window.auth = auth;
  let confirmationResult = null;
 let recaptchaVerifier = null;
 
