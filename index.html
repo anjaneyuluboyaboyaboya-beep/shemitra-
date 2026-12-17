@@ -249,6 +249,9 @@ function saveProfile() {
  
  
  const app = initializeApp(firebaseConfig);
+ window.db = getFirestore(app);
+window.firestoreDoc = doc;
+window.firestoreSetDoc = setDoc;
 const auth = getAuth(app);
  let confirmationResult = null;
 let recaptchaVerifier = null;
