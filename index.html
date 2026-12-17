@@ -203,7 +203,7 @@ function continueLogin() {
   window.sendFirebaseOtp(phone);
 }
 
-function saveProfile() {
+async function saveProfile() {
   const name = document.getElementById("displayName").value.trim();
   const city = document.getElementById("city").value.trim();
   const about = document.getElementById("aboutMe").value.trim();
@@ -216,11 +216,31 @@ function saveProfile() {
     return;
   }
 
-  const profile = { name, city, about, interests };
+  const user = window.auth.currentUser;
 
-  localStorage.setItem("shemitraDemoProfile", JSON.stringify(profile));
+if (!user) {
+    message.textContent = "Please login first.";
+    return;
+}
 
-  message.textContent = "Demo profile saved successfully!";
+try {
+    await window.firestoreSetDoc(
+        window.firestoreDoc(window.db, "profiles", user.uid),
+        {
+            name,
+            city,
+            about,
+            interests,
+            updatedAt: new Date().toISOString()
+        },
+        { merge: true }
+    );
+
+    message.textContent = "Profile saved successfully!";
+
+} catch (error) {
+    message.textContent = "Error: " + error.message;
+}
 }
 </script>
 
