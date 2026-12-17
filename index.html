@@ -99,7 +99,6 @@ input {
 
     <p>Date of Birth</p>
     <input type="date" id="dob">
-
     <p>
       <label>
         <input type="checkbox" id="ageCheck"
@@ -113,7 +112,25 @@ input {
     <p id="message"></p>
   </div>
 </div>
+<div id="otpDemo" class="screen hidden">
+  <div class="card">
+    <h1>Shemitra</h1>
+    <h2>OTP Demo Screen</h2>
+    <p>This is a demo screen only.</p>
 
+    <input
+      type="text"
+      inputmode="numeric"
+      maxlength="6"
+      placeholder="Enter demo code">
+
+    <button onclick="document.getElementById('otpDemoMessage').textContent='Demo only. No OTP was sent or verified.'">
+      Test Demo
+    </button>
+
+    <p id="otpDemoMessage"></p>
+  </div>
+</div>
 <div id="profile" class="screen hidden">
   <div class="card">
     <h1>Shemitra</h1>
@@ -182,7 +199,8 @@ function continueLogin() {
     return;
   }
 
-  message.textContent = "Login screen ready. OTP setup is next.";
+  document.getElementById("login").classList.add("hidden");
+document.getElementById("otpDemo").classList.remove("hidden");
 }
 
 function saveProfile() {
