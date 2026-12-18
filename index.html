@@ -403,7 +403,7 @@ function closeChat() {
   document.getElementById("chat-screen").classList.add("hidden");
 }
  
-function sendChatMessage() {
+window.sendChatMessage = function() {
   const input = document.getElementById("chat-message-input");
   const messages = document.getElementById("chat-messages");
 
@@ -416,7 +416,7 @@ function sendChatMessage() {
 
   messages.appendChild(msg);
   input.value = "";
-}
+};
 </script>
  
 <!-- Shemitra Chat Screen -->
