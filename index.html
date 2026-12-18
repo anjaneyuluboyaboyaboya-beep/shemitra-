@@ -219,7 +219,7 @@ function continueLogin() {
     message.textContent = "This app is for adults aged 18+ only.";
     return;
   }
-
+message.textContent = "Continue clicked. Sending OTP...";
   window.sendFirebaseOtp(phone);
 }
 
