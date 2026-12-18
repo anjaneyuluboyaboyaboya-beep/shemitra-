@@ -259,7 +259,7 @@ try {
     message.textContent = "Profile saved successfully!";
  document.getElementById("profile").classList.add("hidden");
 document.getElementById("home").classList.remove("hidden");
-
+window.loadProfiles();
 } catch (error) {
     message.textContent = "Error: " + error.message;
 }
