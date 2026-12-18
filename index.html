@@ -271,7 +271,7 @@ document.getElementById("home").classList.remove("hidden");
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
   import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
- import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";// TODO: Add SDKs for Firebase products that you want to use
+ import { getFirestore, doc, setDoc collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";// TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
 
   // Your web app's Firebase configuration
@@ -349,7 +349,50 @@ window.verifyFirebaseOtp = async function(code) {
   }
 };
 const analytics = getAnalytics(app);
-  
+window.loadProfiles = async function() {
+  const list = document.getElementById("profilesList");
+  list.textContent = "Loading profiles...";
+
+  try {
+    const snapshot = await getDocs(
+      collection(window.db, "profiles")
+    );
+
+    list.innerHTML = "";
+
+    snapshot.forEach((profileDoc) => {
+      if (profileDoc.id === auth.currentUser?.uid) return;
+
+      const data = profileDoc.data();
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const name = document.createElement("h3");
+      name.textContent = data.name || "Member";
+
+      const city = document.createElement("p");
+      city.textContent = data.city || "";
+
+      const about = document.createElement("p");
+      about.textContent = data.about || "";
+
+      const interests = document.createElement("p");
+      interests.textContent = data.interests || "";
+
+      card.append(name, city, about, interests);
+      list.appendChild(card);
+    });
+
+    if (!list.children.length) {
+      list.textContent = "No other profiles yet.";
+    }
+
+  } catch (error) {
+    list.textContent = "Unable to load profiles.";
+    console.error(error);
+  }
+};  
 </script>
 </body>
 </html>
