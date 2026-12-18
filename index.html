@@ -157,7 +157,27 @@ style="width:100%;height:90px;"></textarea>
   </div>
   
 </div>
-<script>
+<div id="home" class="screen hidden">
+  <div class="card">
+    <h1>Shemitra</h1>
+    <h2>Welcome to Shemitra!</h2>
+
+    <p>Find New Friends</p>
+
+    <input
+      type="text"
+      id="searchCity"
+      placeholder="Search by city"
+    >
+
+    <h2>Discover Friends</h2>
+
+    <div id="profilesList">
+      <p>Loading profiles...</p>
+    </div>
+  </div>
+</div>
+ <script>
 function showLogin() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("login").classList.remove("hidden");
@@ -237,6 +257,8 @@ try {
     );
 
     message.textContent = "Profile saved successfully!";
+ document.getElementById("profile").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
 
 } catch (error) {
     message.textContent = "Error: " + error.message;
