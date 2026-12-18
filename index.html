@@ -392,7 +392,15 @@ window.loadProfiles = async function() {
     list.textContent = "Unable to load profiles.";
     console.error(error);
   }
-};  
+};
+ function openChat(friendName) {
+  document.getElementById("chat-screen").classList.remove("hidden");
+  document.getElementById("chat-user-name").textContent = friendName || "Friend";
+}
+
+function closeChat() {
+  document.getElementById("chat-screen").classList.add("hidden");
+}
 </script>
  
 <!-- Shemitra Chat Screen -->
