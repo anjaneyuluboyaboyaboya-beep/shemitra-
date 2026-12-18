@@ -402,6 +402,21 @@ window.loadProfiles = async function() {
 function closeChat() {
   document.getElementById("chat-screen").classList.add("hidden");
 }
+ 
+function sendChatMessage() {
+  const input = document.getElementById("chat-message-input");
+  const messages = document.getElementById("chat-messages");
+
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const msg = document.createElement("p");
+  msg.textContent = message;
+
+  messages.appendChild(msg);
+  input.value = "";
+}
 </script>
  
 <!-- Shemitra Chat Screen -->
