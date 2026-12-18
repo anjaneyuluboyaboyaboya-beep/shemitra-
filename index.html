@@ -381,6 +381,7 @@ window.loadProfiles = async function() {
       interests.textContent = data.interests || "";
 
       card.append(name, city, about, interests);
+     card.onclick = () => openChat(data.name || "Friend");
       list.appendChild(card);
     });
 
