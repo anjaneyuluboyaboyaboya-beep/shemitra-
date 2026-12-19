@@ -396,6 +396,7 @@ window.loadProfiles = async function() {
 };
  function openChat(friendName) {
   document.getElementById("chat-screen").classList.remove("hidden");
+  document.getElementById("home").classList.add("hidden");
   document.getElementById("chat-user-name").textContent = friendName || "Friend";
 }
 
