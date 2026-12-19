@@ -401,6 +401,7 @@ window.loadProfiles = async function() {
 
 function closeChat() {
   document.getElementById("chat-screen").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
 }
  
 window.sendChatMessage = async function() {
