@@ -403,7 +403,7 @@ if (data.photoURL) {
       interests.textContent = data.interests || "";
 
       card.append(name, city, about, interests);
-     card.onclick = () => openChat(data.name || "Friend");
+     card.onclick = () => openChat(data.name || "Friend", profileDoc.id);
       list.appendChild(card);
     });
 
@@ -416,7 +416,8 @@ if (data.photoURL) {
     console.error(error);
   }
 };
- function openChat(friendName) {
+ function openChat(friendName, friendId) {
+  window.currentChatUserId = friendId;
   document.getElementById("chat-screen").classList.remove("hidden");
   document.getElementById("home").classList.add("hidden");
   document.getElementById("chat-user-name").textContent = friendName || "Friend";
