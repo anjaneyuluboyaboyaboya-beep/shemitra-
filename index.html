@@ -139,7 +139,7 @@ input {
 
     <div style="font-size:55px;">👤</div>
     <p>Add Profile Photo</p>
-
+<input type="file" id="profilePhoto" accept="image/*">
     <p>Display Name</p>
 <input type="text" id="displayName" placeholder="Enter your name">
 
@@ -244,14 +244,21 @@ if (!user) {
 }
 
 try {
+ const photoFile = document.getElementById("profilePhoto").files[0];
+let photoURL = "";
+
+if (photoFile) {
+  photoURL = await window.uploadProfilePhoto(photoFile, user.uid);
+}
     await window.firestoreSetDoc(
         window.firestoreDoc(window.db, "profiles", user.uid),
         {
             name,
             city,
             about,
-            interests,
-            updatedAt: new Date().toISOString()
+          interests,
+photoURL,
+updatedAt: new Date().toISOString()
         },
         { merge: true }
     );
@@ -273,7 +280,7 @@ window.loadProfiles();
   import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
  import { getFirestore, doc, setDoc, collection, getDocs, addDoc, serverTimestamp } from " https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";// TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
-
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
   // Your web app's Firebase configuration
   // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
@@ -291,6 +298,12 @@ window.loadProfiles();
  
  
  const app = initializeApp(firebaseConfig);
+ window.storage = getStorage(app);
+ window.uploadProfilePhoto = async function(file, uid) {
+  const photoRef = ref(window.storage, "profilePhotos/" + uid);
+  await uploadBytes(photoRef, file);
+  return await getDownloadURL(photoRef);
+};
  window.db = getFirestore(app);
 window.firestoreDoc = doc;
 window.firestoreSetDoc = setDoc;
@@ -367,7 +380,16 @@ window.loadProfiles = async function() {
 
       const card = document.createElement("div");
       card.className = "card";
-
+if (data.photoURL) {
+  const photo = document.createElement("img");
+  photo.src = data.photoURL;
+  photo.alt = "Profile Photo";
+  photo.style.width = "100px";
+  photo.style.height = "100px";
+  photo.style.objectFit = "cover";
+  photo.style.borderRadius = "50%";
+  card.appendChild(photo);
+    }
       const name = document.createElement("h3");
       name.textContent = data.name || "Member";
 
