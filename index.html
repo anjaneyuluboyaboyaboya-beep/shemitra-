@@ -177,6 +177,19 @@ style="width:100%;height:90px;"></textarea>
     </div>
   </div>
 </div>
+ <div id="chat-screen" class="screen hidden">
+  <div class="card">
+    <h2 id="chat-user-name">Chat</h2>
+    <div id="chat-messages"></div>
+    <input
+      type="text"
+      id="chat-message-input"
+      placeholder="Type your message"
+    >
+    <button onclick="sendChatMessage()">Send</button>
+    <button onclick="closeChat()">Back</button>
+  </div>
+ </div>
  <script>
 function showLogin() {
   document.getElementById("welcome").classList.add("hidden");
