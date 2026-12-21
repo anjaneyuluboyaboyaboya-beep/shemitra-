@@ -421,12 +421,7 @@ if (data.photoURL) {
     });
 
     if (!list.children.length) {
-      list.textContent = "No other profiles yet.";
-    }
-
-  } catch (error) {
-    list.textContent = "Unable to load profiles.";
-    console.error(error);
+      list.textContent = "No other profile
   }
 };
  function openChat(friendName, friendId) {
@@ -436,10 +431,10 @@ if (data.photoURL) {
   document.getElementById("chat-user-name").textContent = friendName || "Friend";
 }
 
-function closeChat() {
+window.closeChat = function() {
   document.getElementById("chat-screen").classList.add("hidden");
  document.getElementById("home").classList.remove("hidden");
-}
+ };
  
 window.sendChatMessage = async function() {
   const input = document.getElementById("chat-message-input");
