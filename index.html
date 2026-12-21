@@ -201,7 +201,7 @@ function goBack() {
   document.getElementById("welcome").classList.remove("hidden");
 }
 
-function continueLogin() {
+async function continueLogin() {
   const phone = document.getElementById("phone").value;
   const dob = document.getElementById("dob").value;
   const ageCheck = document.getElementById("ageCheck").checked;
@@ -233,7 +233,7 @@ function continueLogin() {
     return;
   }
 message.textContent = "Continue clicked. Sending OTP...";
-  window.sendFirebaseOtp(phone);
+  await window.sendFirebaseOtp(phone);
 }
 
 async function saveProfile() {
