@@ -429,43 +429,58 @@ function closeChat() {
 }
  
 window.sendChatMessage = async function() {
-    const input = document.getElementById("chat-message-input");
-    const messages = document.getElementById("chat-messages");
-    const message = input.value.trim();
+  const input = document.getElementById("chat-message-input");
+  const messages = document.getElementById("chat-messages");
+  const message = input.value.trim();
 
-    if (!message) return;
+  if (!message) return;
 
-    const user = window.auth.currentUser;
+  const user = window.auth.currentUser;
+  const recipientId = window.currentChatUserId;
 
-    if (!user) {
-        alert("Please login first.");
-        return;
-    }
+  if (!user || !recipientId) {
+    alert("Please login and select a friend.");
+    return;
+  }
 
-    try {
-        const chatRef = window.firestoreDoc(
-            window.db,
-            "chats",
-            user.uid,
-            "messages",
-            Date.now().toString()
-        );
+  const senderId = user.uid;
+  const participants = [senderId, recipientId].sort();
+  const chatId = participants.join("_");
 
-        await window.firestoreSetDoc(chatRef, {
-            senderId: user.uid,
-            friendName: document.getElementById("chat-user-name").textContent,
-            message: message,
-            createdAt: new Date().toISOString()
-        });
+  try {
+    const chatRef = window.firestoreDoc(
+      window.db,
+      "chats",
+      chatId
+    );
 
-        const msg = document.createElement("p");
-        msg.textContent = message;
-        messages.appendChild(msg);
-        input.value = "";
+    await window.firestoreSetDoc(chatRef, {
+      participants: participants
+    }, { merge: true });
 
-    } catch (error) {
-        alert("Message save failed: " + error.message);
-    }
+    const messageRef = window.firestoreDoc(
+      window.db,
+      "chats",
+      chatId,
+      "messages",
+      Date.now().toString()
+    );
+
+    await window.firestoreSetDoc(messageRef, {
+      senderId: senderId,
+      recipientId: recipientId,
+      message: message,
+      createdAt: new Date().toISOString()
+    });
+
+    const msg = document.createElement("p");
+    msg.textContent = message;
+    messages.appendChild(msg);
+    input.value = "";
+
+  } catch (error) {
+    alert("Message save failed: " + error.message);
+  }
 };
  // Shemitra chat update
 </script>
