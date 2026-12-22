@@ -336,7 +336,7 @@ window.sendFirebaseOtp = async function(phone) {
         { size: "normal" }
       );
     }
-
+await recaptchaVerifier.render();
     confirmationResult = await signInWithPhoneNumber(
       auth,
       "+91" + phone,
