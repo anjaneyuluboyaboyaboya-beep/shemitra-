@@ -429,8 +429,12 @@ if (data.photoURL) {
     });
 
     if (!list.children.length) {
-      list.textContent = "No other profile
+      list.textContent = "No other profiles found.";
   }
+    } catch (error) {
+      console.error("Profile loading error:", error);
+      list.textContent = "Unable to load profiles.";
+    }
 };
  function openChat(friendName, friendId) {
   window.currentChatUserId = friendId;
