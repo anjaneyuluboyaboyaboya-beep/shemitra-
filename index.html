@@ -233,6 +233,10 @@ async function continueLogin() {
     return;
   }
 message.textContent = "Continue clicked. Sending OTP...";
+ if (typeof window.sendFirebaseOtp !== "function") {
+  message.textContent = "Firebase module did not load.";
+  return;
+  }
   await window.sendFirebaseOtp(phone);
 }
 
